@@ -10,8 +10,9 @@ body {
 }
 
 .container {
-  max-width: 800px;
+  max-width: 1000px;
   margin: 0 auto;
+  width: 100%;
 }
 
 h1 {
@@ -23,7 +24,6 @@ h1 {
   display: flex;
   gap: 12px;
   margin-bottom: 24px;
-  flex-wrap: wrap;
 }
 
 .filtros input,
@@ -32,16 +32,16 @@ h1 {
   border: 1px solid #ccc;
   border-radius: 6px;
   font-size: 1rem;
+  min-width: 0;
 }
 
 .filtros input {
   flex: 1;
-  min-width: 220px;
 }
 
 .catalogo {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -50,6 +50,7 @@ h1 {
   padding: 16px;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  overflow-wrap: break-word;
 }
 
 .card h2 {
@@ -78,4 +79,23 @@ h1 {
   grid-column: 1 / -1;
   text-align: center;
   color: #666;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 16px;
+  }
+
+  .filtros {
+    flex-direction: column;
+  }
+
+  .filtros input,
+  .filtros select {
+    width: 100%;
+  }
+
+  .catalogo {
+    grid-template-columns: 1fr;
+  }
 }
